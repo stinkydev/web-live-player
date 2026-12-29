@@ -1,6 +1,6 @@
 {
   "name": "@stinkycomputing/web-live-player",
-  "version": "0.2.5",
+  "version": "0.2.6",
   "description": "A Player library for Sesame video streams using WebCodecs and MoQ",
   "type": "module",
   "main": "./dist/web-live-player.cjs",
@@ -44,7 +44,7 @@
     "vitest": "^5.0.5"
   },
   "dependencies": {
-    "@stinkycomputing/sesame-api-client": "1.12.0",
+    "@stinkycomputing/sesame-api-client": "1.14.0",
     "mp4box": "^2.3.0",
     "stinky-moq-js": "^0.2.3",
     "tinyh264": "^0.0.7"
