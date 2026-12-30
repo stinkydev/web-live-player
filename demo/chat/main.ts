@@ -80,10 +80,12 @@ function showMain() {
 function addChat(msg: ChatMessage, isOwn: boolean) {
   const div = document.createElement('div');
   div.className = `chat-message${isOwn ? ' own' : ''}`;
-  div.innerHTML = `
-    <b>${isOwn ? 'You' : msg.userName}:</b> ${msg.text}
-    <small>${new Date(msg.timestamp).toLocaleTimeString()}</small>
-  `;
+  // Names and text come from other participants, so never parse them as HTML
+  const name = document.createElement('b');
+  name.textContent = `${isOwn ? 'You' : msg.userName}:`;
+  const time = document.createElement('small');
+  time.textContent = new Date(msg.timestamp).toLocaleTimeString();
+  div.append(name, ` ${msg.text} `, time);
   chatBox.appendChild(div);
   chatBox.scrollTop = chatBox.scrollHeight;
 }
